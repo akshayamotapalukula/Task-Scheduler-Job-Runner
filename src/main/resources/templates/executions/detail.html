@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Execution Details</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 30px;
+            background: #f4f6f9;
+        }
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            max-width: 700px;
+        }
+        h2 {
+            color: #34495e;
+        }
+        p {
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Execution Details</h2>
+
+    <p><strong>Execution ID:</strong>
+        <span th:text="${execution.id}"></span>
+    </p>
+
+    <p><strong>Job Name:</strong>
+        <span th:text="${execution.job.jobName}"></span>
+    </p>
+
+    <p><strong>Start Time:</strong>
+        <span th:text="${execution.startTime}"></span>
+    </p>
+
+    <p><strong>End Time:</strong>
+        <span th:text="${execution.endTime}"></span>
+    </p>
+
+    <p><strong>Status:</strong>
+        <span th:text="${execution.status}"></span>
+    </p>
+
+    <p><strong>Output:</strong></p>
+    <pre th:text="${execution.output}"></pre>
+
+    <p><strong>Error Message:</strong></p>
+    <pre th:text="${execution.errorMessage}"></pre>
+
+    <br>
+
+    <a th:href="@{/executions}">Back to Executions</a>
+
+</div>
+
+</body>
+</html>

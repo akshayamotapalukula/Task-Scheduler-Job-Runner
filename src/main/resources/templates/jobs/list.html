@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Manage Jobs</title>
+    <meta charset="UTF-8">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 25px;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        h2 {
+            color: #1e293b;
+        }
+
+        a, button {
+            background: #2563eb;
+            color: white;
+            padding: 9px 13px;
+            text-decoration: none;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            display: inline-block;
+            margin: 2px;
+        }
+
+        .delete {
+            background: #dc2626;
+        }
+
+        .run {
+            background: #16a34a;
+        }
+
+        .enable {
+            background: #16a34a;
+        }
+
+        .disable {
+            background: #ea580c;
+        }
+
+        input {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #1e293b;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Job Management</h2>
+
+    <!-- Dashboard and Create Job -->
+    <a th:href="@{/dashboard}">Dashboard</a>
+    <a th:href="@{/jobs/create}">+ Create New Job</a>
+
+    <!-- Search Jobs -->
+    <form th:action="@{/jobs/search}" method="get"
+          style="margin-top:20px;">
+
+        <input type="text"
+               name="keyword"
+               placeholder="Search job name"
+               th:value="${keyword}">
+
+        <button type="submit">Search</button>
+        <a th:href="@{/jobs}">Clear</a>
+
+    </form>
+
+    <!-- Jobs Table -->
+    <table>
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Job Name</th>
+                <th>Job Type</th>
+                <th>Cron Expression</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            <tr th:each="job : ${jobs}">
+
+                <td th:text="${job.id}"></td>
+
+                <td th:text="${job.jobName}"></td>
+
+                <td th:text="${job.jobType}"></td>
+
+                <td th:text="${job.cronExpression}"></td>
+
+                <td th:text="${job.status}"></td>
+
+                <td>
+
+                    <!-- View Job -->
+                    <a th:href="@{/jobs/detail/{id}(id=${job.id})}">
+                        View
+                    </a>
+
+                    <!-- Edit Job -->
+                    <a th:href="@{/jobs/edit/{id}(id=${job.id})}">
+                        Edit
+                    </a>
+
+                    <!-- Run Job -->
+                    <form th:action="@{/jobs/run/{id}(id=${job.id})}"
+                          method="post"
+                          style="display:inline;">
+
+                        <button type="submit" class="run">
+                            Run Job
+                        </button>
+
+                    </form>
+
+                    <!-- Disable Job -->
+                    <form th:if="${job.enabled}"
+                          th:action="@{/jobs/disable/{id}(id=${job.id})}"
+                          method="post"
+                          style="display:inline;">
+
+                        <button type="submit" class="disable">
+                            Disable
+                        </button>
+
+                    </form>
+
+                    <!-- Enable Job -->
+                    <form th:unless="${job.enabled}"
+                          th:action="@{/jobs/enable/{id}(id=${job.id})}"
+                          method="post"
+                          style="display:inline;">
+
+                        <button type="submit" class="enable">
+                            Enable
+                        </button>
+
+                    </form>
+
+                    <!-- Delete Job -->
+                    <form th:action="@{/jobs/delete/{id}(id=${job.id})}"
+                          method="post"
+                          style="display:inline;">
+
+                        <button type="submit" class="delete">
+                            Delete
+                        </button>
+
+                    </form>
+
+                </td>
+
+            </tr>
+
+            <!-- No Jobs Found -->
+            <tr th:if="${#lists.isEmpty(jobs)}">
+                <td colspan="6">
+                    No jobs found.
+                </td>
+            </tr>
+
+        </tbody>
+
+    </table>
+
+</div>
+
+</body>
+</html>

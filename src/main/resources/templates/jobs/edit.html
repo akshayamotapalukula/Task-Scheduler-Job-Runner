@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Edit Job</title>
+    <meta charset="UTF-8">
+</head>
+
+<body style="font-family:Arial;background:#f1f5f9;padding:30px;">
+
+<div style="background:white;padding:25px;max-width:550px;margin:auto;border-radius:10px;">
+
+    <h2>Edit Job</h2>
+
+    <form th:action="@{/jobs/update/{id}(id=${job.id})}"
+          th:object="${job}" method="post">
+
+        <label>Job Name</label>
+        <input type="text" th:field="*{jobName}"
+               required style="width:100%;padding:10px;">
+
+        <br><br>
+
+        <label>Description</label>
+        <textarea th:field="*{description}"
+                  style="width:100%;padding:10px;"></textarea>
+
+        <br><br>
+
+        <label>Job Type</label>
+        <select th:field="*{jobType}"
+                style="width:100%;padding:10px;">
+            <option value="BACKUP">Backup</option>
+            <option value="REPORT">Report</option>
+            <option value="EMAIL">Email</option>
+            <option value="CUSTOM">Custom</option>
+        </select>
+
+        <br><br>
+
+        <label>Cron Expression</label>
+        <input type="text" th:field="*{cronExpression}"
+               style="width:100%;padding:10px;">
+
+        <br><br>
+
+        <label>Command / Task Description</label>
+        <input type="text" th:field="*{command}"
+               style="width:100%;padding:10px;">
+
+        <br><br>
+
+        <button type="submit">Update Job</button>
+
+    </form>
+
+    <p><a th:href="@{/jobs}">Back to Jobs</a></p>
+
+</div>
+
+</body>
+</html>

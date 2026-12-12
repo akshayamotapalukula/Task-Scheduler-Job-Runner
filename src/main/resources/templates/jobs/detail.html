@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Job Details</title>
+    <meta charset="UTF-8">
+</head>
+
+<body style="font-family:Arial;background:#f1f5f9;padding:30px;">
+
+<div style="background:white;padding:25px;border-radius:10px;max-width:600px;margin:auto;">
+
+    <h2>Job Details</h2>
+
+    <p><strong>Job ID:</strong>
+        <span th:text="${job.id}"></span>
+    </p>
+
+    <p><strong>Job Name:</strong>
+        <span th:text="${job.jobName}"></span>
+    </p>
+
+    <p><strong>Description:</strong>
+        <span th:text="${job.description}"></span>
+    </p>
+
+    <p><strong>Job Type:</strong>
+        <span th:text="${job.jobType}"></span>
+    </p>
+
+    <p><strong>Cron Expression:</strong>
+        <span th:text="${job.cronExpression}"></span>
+    </p>
+
+    <p><strong>Status:</strong>
+        <span th:text="${job.status}"></span>
+    </p>
+
+    <p><strong>Enabled:</strong>
+        <span th:text="${job.enabled}"></span>
+    </p>
+
+    <p>
+        <a th:href="@{/jobs}">Back to Jobs</a>
+    </p>
+
+</div>
+
+</body>
+</html>

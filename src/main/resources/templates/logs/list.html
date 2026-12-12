@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Job Logs</title>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            padding: 25px;
+        }
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+        h2 { color: #1e293b; }
+        a {
+            background: #2563eb;
+            color: white;
+            padding: 9px 13px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+        th {
+            background: #1e293b;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <h2>Job Execution Logs</h2>
+
+    <a th:href="@{/dashboard}">Dashboard</a>
+    <a th:href="@{/executions}">Executions</a>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Log ID</th>
+            <th>Execution ID</th>
+            <th>Log Level</th>
+            <th>Message</th>
+            <th>Timestamp</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="log : ${logs}">
+            <td th:text="${log.id}"></td>
+            <td th:text="${log.execution.id}"></td>
+            <td th:text="${log.logLevel}"></td>
+            <td th:text="${log.message}"></td>
+            <td th:text="${log.timestamp}"></td>
+        </tr>
+
+        <tr th:if="${#lists.isEmpty(logs)}">
+            <td colspan="5">No logs available yet.</td>
+        </tr>
+        </tbody>
+    </table>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Job Executions</title>
+    <meta charset="UTF-8">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            background: #f4f6f9;
+        }
+
+        h2 {
+            color: #263445;
+        }
+
+        .top-links {
+            margin-bottom: 20px;
+        }
+
+        .top-links a {
+            margin-right: 15px;
+            text-decoration: none;
+            color: #2563eb;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 2px 8px #00000010;
+        }
+
+        th, td {
+            padding: 13px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #34495e;
+            color: white;
+        }
+
+        tr:hover {
+            background: #f8fafc;
+        }
+
+        .status {
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .failed {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .running {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .other {
+            background: #e5e7eb;
+            color: #374151;
+        }
+
+        .action {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 20px;
+            color: #777;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Job Execution History</h2>
+
+<div class="top-links">
+    <a th:href="@{/dashboard}">Dashboard</a>
+    <a th:href="@{/jobs}">Manage Jobs</a>
+    <a th:href="@{/logs}">View Logs</a>
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>Execution ID</th>
+            <th>Job Name</th>
+            <th>Start Time</th>
+            <th>End Time</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        <tr th:each="execution : ${executions}">
+
+            <td th:text="${execution.id}"></td>
+
+            <td th:text="${execution.job.jobName}"></td>
+
+            <td th:text="${execution.startTime}"></td>
+
+            <td th:text="${execution.endTime != null ? execution.endTime : 'Not completed'}"></td>
+
+            <td>
+                <span class="status"
+                      th:classappend="${execution.status == 'SUCCESS'} ? ' success' :
+                                      (${execution.status == 'FAILED'} ? ' failed' :
+                                      (${execution.status == 'RUNNING'} ? ' running' : ' other'))"
+                      th:text="${execution.status}">
+                </span>
+            </td>
+
+            <td>
+                <a class="action"
+                   th:href="@{/executions/detail/{id}(id=${execution.id})}">
+                    View Details
+                </a>
+            </td>
+
+        </tr>
+
+        <tr th:if="${#lists.isEmpty(executions)}">
+            <td colspan="6" class="empty">
+                No executions available yet.
+            </td>
+        </tr>
+
+    </tbody>
+</table>
+
+</body>
+</html>

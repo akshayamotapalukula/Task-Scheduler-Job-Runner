@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Create Job</title>
+    <meta charset="UTF-8">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            padding: 30px;
+        }
+
+        .form-box {
+            background: white;
+            padding: 25px;
+            max-width: 550px;
+            margin: auto;
+            border-radius: 10px;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 11px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        a {
+            color: #2563eb;
+        }
+
+        .examples {
+            background: #eff6ff;
+            padding: 12px;
+            border-radius: 6px;
+            margin: 10px 0;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .hint {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .error {
+            color: red;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="form-box">
+
+    <h2>Create New Job</h2>
+
+    <form th:action="@{/jobs/save}"
+          th:object="${job}"
+          method="post"
+          onsubmit="return validateCron()">
+
+        <label>Job Name</label>
+        <input type="text" th:field="*{jobName}"
+               placeholder="Enter job name" required>
+
+        <label>Description</label>
+        <textarea th:field="*{description}"
+                  placeholder="Enter job description"></textarea>
+
+        <label>Job Type</label>
+        <select th:field="*{jobType}" required>
+            <option value="">Select Job Type</option>
+            <option value="BACKUP">Backup</option>
+            <option value="REPORT">Report</option>
+            <option value="EMAIL">Email</option>
+            <option value="CUSTOM">Custom</option>
+        </select>
+
+        <label>Cron Expression (Quartz)</label>
+
+        <input type="text"
+               id="cronExpression"
+               th:field="*{cronExpression}"
+               placeholder="0 0/5 * * * ?">
+
+        <p class="hint">
+            Enter a Quartz cron expression to schedule your job.
+        </p>
+
+        <div class="examples">
+            <strong>Example schedules:</strong><br>
+            Every minute: <code>0 0/1 * * * ?</code><br>
+            Every 5 minutes: <code>0 0/5 * * * ?</code><br>
+            Every day at 9 AM: <code>0 0 9 * * ?</code><br>
+            Every day at 2 AM: <code>0 0 2 * * ?</code><br>
+            Every Monday at 9 AM: <code>0 0 9 ? * MON</code>
+        </div>
+
+        <p id="cronError" class="error"></p>
+
+        <label>Command / Task Description</label>
+        <input type="text" th:field="*{command}"
+               placeholder="BACKUP_SIMULATION" required>
+
+        <button type="submit">Save Job</button>
+
+    </form>
+
+    <p><a th:href="@{/jobs}">Back to Jobs</a></p>
+
+</div>
+
+<script>
+    function validateCron() {
+        const cron = document.getElementById("cronExpression").value.trim();
+        const error = document.getElementById("cronError");
+
+        error.textContent = "";
+
+        if (cron === "") {
+            error.textContent = "Please enter a cron expression.";
+            return false;
+        }
+
+        const parts = cron.split(/\s+/);
+
+        if (parts.length !== 6 && parts.length !== 7) {
+            error.textContent =
+                "Invalid format. Enter a Quartz cron expression with 6 or 7 fields.";
+            return false;
+        }
+
+        return true;
+    }
+</script>
+
+</body>
+</html>

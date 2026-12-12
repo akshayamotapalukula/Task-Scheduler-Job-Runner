@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Task Scheduler Dashboard</title>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 25px;
+        }
+
+        h1 {
+            color: #263445;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #00000015;
+        }
+
+        .card h3 {
+            color: #555;
+            margin-top: 0;
+        }
+
+        .number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        .links {
+            margin-top: 30px;
+        }
+
+        .links a {
+            display: inline-block;
+            margin: 8px;
+            padding: 12px 18px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Task Scheduler Dashboard</h1>
+<p>Monitor your scheduled jobs and task executions.</p>
+
+<div class="cards">
+
+    <div class="card">
+        <h3>Total Jobs</h3>
+        <div class="number" th:text="${totalJobs}">0</div>
+    </div>
+
+    <div class="card">
+        <h3>Active Jobs</h3>
+        <div class="number" th:text="${activeJobs}">0</div>
+    </div>
+
+    <div class="card">
+        <h3>Disabled Jobs</h3>
+        <div class="number" th:text="${disabledJobs}">0</div>
+    </div>
+
+    <div class="card">
+        <h3>Total Executions</h3>
+        <div class="number" th:text="${totalExecutions}">0</div>
+    </div>
+
+    <div class="card">
+        <h3>Successful Executions</h3>
+        <div class="number" th:text="${successfulExecutions}">0</div>
+    </div>
+
+    <div class="card">
+        <h3>Failed Executions</h3>
+        <div class="number" th:text="${failedExecutions}">0</div>
+    </div>
+
+</div>
+
+<div class="links">
+    <a th:href="@{/jobs}">Manage Jobs</a>
+    <a th:href="@{/executions}">View Executions</a>
+    <a th:href="@{/logs}">View Logs</a>
+    <a th:href="@{/logout}">Logout</a>
+</div>
+
+</body>
+</html>
